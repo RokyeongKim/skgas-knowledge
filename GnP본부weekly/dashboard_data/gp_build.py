@@ -106,7 +106,7 @@ PANEL = hero + """   <!-- GP-DASH START -->
 PANEL = PANEL.replace('__INTRO__', INTRO).replace('__OVERVIEW__', OVERVIEW)
 
 JS = r"""
-/* ═══ G&P본부 업무 대시보드 (gp-) ═══ */
+/* ═══ G&P본부 업무 대시보드 JS (gp-) ═══ */
 var GP = __DATA__;
 var gpOpen = null, gpTrack = {};
 function gpProj(id){ for (var i=0;i<GP.projects.length;i++) if (GP.projects[i].id===id) return GP.projects[i]; return null; }
@@ -174,13 +174,20 @@ JS = JS.replace('__DATA__', js_data).replace('__CHIPS__', json.dumps(CHIPS, ensu
 
 # ── 2) panel
 s = s[:mi.end()] + PANEL + '  ' + s[mj.start()+1:].lstrip(' ')
-# ── 3) CSS (idempotent)
-s = re.sub(r'\n/\* ═══ G&P본부 업무 대시보드 \(gp-\) ═══ \*/.*?(?=\n/\* ═══ LNG 벙커링 업무 대시보드 \(bk-\) ═══ \*/)', '', s, flags=re.S)
+# ── 3) remove previous GP JS block first (idempotent; header distinct from the CSS header)
+n_js = len(re.findall(r'/\* ═══ G&P본부 업무 대시보드 JS \(gp-\) ═══ \*/', s)); assert n_js <= 1, n_js
+s = re.sub(r'\n/\* ═══ G&P본부 업무 대시보드 JS \(gp-\) ═══ \*/\nvar GP = .*?/\* ═══ G&P END ═══ \*/\n', '\n', s, flags=re.S)
+assert '/* ═══ G&P END ═══ */' not in s
+# ── 4) CSS (idempotent): remove previous GP CSS block, re-insert before the bk- CSS block
+s = re.sub(r'\n/\* ═══ G&P본부 업무 대시보드 \(gp-\) ═══ \*/\n\.gp-cards .*?(?=\n/\* ═══ LNG 벙커링 업무 대시보드 \(bk-\) ═══ \*/)', '', s, flags=re.S)
+assert s.count('/* ═══ G&P본부 업무 대시보드 (gp-) ═══ */') == 0
 k = s.find('/* ═══ LNG 벙커링 업무 대시보드 (bk-) ═══ */'); assert k > 0
 s = s[:k] + CSS.lstrip('\n') + '\n' + s[k:]
-# ── 4) JS (idempotent, after ST block, before last </script>)
-s = re.sub(r'\n/\* ═══ G&P본부 업무 대시보드 \(gp-\) ═══ \*/.*?/\* ═══ G&P END ═══ \*/\n', '\n', s, flags=re.S)
+# ── 5) JS (after ST block, before last </script>)
 b = s.rfind('</script>'); assert b > 0
 s = s[:b] + JS.lstrip('\n') + s[b:]
+# ── sanity: nothing structural lost
+for must in ('id="div-gnp"', 'id="div-trading"', 'id="div-strategy"', '<!-- ST-DASH START -->', 'var ST = ', '<!-- GP-DASH START -->', '/* ═══ LNG 벙커링 업무 대시보드 (bk-) ═══ */', '</body>'):
+    assert s.count(must) == 1, (must, s.count(must))
 open(INDEX, 'w', encoding='utf-8').write(s)
 print('built:', [(q['id'], q['n']) for q in projects], 'items', len(all_items), 'jkm', len(jkm_log))
