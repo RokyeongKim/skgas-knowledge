@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 INTRO = """<div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">🧭 처음 보는 분을 위한 30초 요약 — G&amp;P본부(LNG본부)는 무슨 일을 하나</div>
-G&amp;P본부는 SK가스의 <b>LNG를 사서(Procurement) 들여오고(Operations) 울산 터미널(KET·CEC)에 저장해 발전소·산업체에 공급하며, 그 자산을 바탕으로 전력·냉열·해외 인프라로 사업을 넓히는</b> 조직입니다. '25.12월부터 '26.12월까지 47주 CEO Weekly를 기준으로 보면 일은 11개 과제로 묶입니다.
+G&amp;P본부는 SK가스의 <b>LNG를 사서(Procurement) 들여오고(Operations) 울산 터미널(KET·CEC)에 저장해 발전소·산업체에 공급하며, 그 자산을 바탕으로 전력·냉열·해외 인프라로 사업을 넓히는</b> 조직입니다. '25.12월부터 '26.12월까지 48주 CEO Weekly를 기준으로 보면 일은 11개 과제로 묶입니다.
 <b>LNG 본업 4개</b> — ① LNG 시황(MI)·Optionality 실행(JKM 시황 판단과 카고 되팔기 수익), ② LNG Operations·통합재고 관리(ADP/NDS 수립·카고 입항·Tank Top/Bottom), ③ KET 사업관리(#3 Tank 상업운전·CEC 연계운영·KNOC 협상), ④ 동서발전 KAM(직수입 전환·MSPA·환상망).
 <b>울산 수요·인프라 2개</b> — ⑤ 울산 산업체 수요개발(한화임팩트·한주·유니드·LS MnM·롯데), ⑥ 석화단지 배관·인프라 확장(SKGC 수출입업·NG/C3 배관·KDEH).
 <b>전력·냉열 신사업 2개</b> — ⑦ AIDC향 500MW 구역전기·VPP, ⑧ AIDC 냉열공급(AWS·SKB, 11/14 FID 승인).
@@ -8,11 +8,11 @@ G&amp;P본부는 SK가스의 <b>LNG를 사서(Procurement) 들여오고(Operatio
 카드를 누르면 "이 과제는?" 설명, 현재 핵심 상태, 세부 업무(Track)별 일자별 진행(최신순)이 펼쳐지고, ① 시황 카드에는 47주 JKM 로그가 함께 붙어 있습니다. 글로벌 파트너십·대외·조직 이슈는 별도 카드 없이 관련 카드 안에 ℹ️ info로 들어가 있습니다."""
 
 OVERVIEW = """<div class="bk-overview">
-<div class="bk-ov"><div class="t">📈 시황·Optionality</div><div class="v">JKM 연중 최고 <b>$31.42</b>(10/24) → 12/6 $24.75</div>'26.11월 Unwind 수익 $7.4M · '27 옵셔널리티 4카고 계획(10/8 CEO 보고) · PCG 2억불 이사회 11/4</div>
-<div class="bk-ov"><div class="t">🚢 Operations</div><div class="v">'27 ADP·AUP <b>12월 확정</b> 진행</div>사할린 12월 카고 11/30 접안·하역 · S-OIL 정압소 ESD 10/4 사고 후속 · '27.1 샤힌 NG 공급 개시 대비</div>
-<div class="bk-ov"><div class="t">🏗️ KET</div><div class="v">#3 Tank <b>7/1 상업운전</b> · CEC 연계송출 10/15</div>KET-CEC 4탱크 RRT 10/26~29 · 12/31 종합준공 목표 · LPG 블렌딩 3년 계약·제122차 이사회 11/26</div>
+<div class="bk-ov"><div class="t">📈 시황·Optionality</div><div class="v">JKM 12/12 <b>$23.15</b>(-6.5%) · 연중 최고 $31.42(10/24)</div>중동 긴장 완화로 Brent·JKM·TTF 동반 하락, HH 급등 디커플링 · '26.11월 Unwind $7.4M · '27 옵셔널리티 4카고 계획</div>
+<div class="bk-ov"><div class="t">🚢 Operations</div><div class="v">'27 AUP 확정 <b>12/30</b>으로 조정</div>Final ADP 지연(고려아연·SKE) · 동서발전 모의훈련 12/14~18·시운전 12/29~31 · 샤힌 12/10 현장 미팅</div>
+<div class="bk-ov"><div class="t">🏗️ KET</div><div class="v">연계송출 <b>12/15 개시 재검토</b>(송출량 감소)</div>#3 Tank 7/1 상업운전 · CEC 4탱크 RRT 10/26~29 · 12/31 종합준공 목표 · 블렌딩 3년 계약</div>
 <div class="bk-ov"><div class="t">🤝 동서발전 · 🏭 수요개발</div><div class="v">직수입 본등록 <b>7/10</b> · MSPA 9/14 체결</div>Spot 1st 카고 10/9 울산 양하 · 한화임팩트·LS MnM Pre-Package TUA 초안 · 한주 HH 100% 입찰</div>
-<div class="bk-ov"><div class="t">⚡ 500MW · ❄️ 냉열</div><div class="v">냉열 FID <b>11/14 승인</b> · 500MW F/S 12월 중간보고</div>AWS·SKB 12월 계약 날인 · 이용자 3사 동의 11/1 · 동서발전 Genco MOU(안) 11/17 송부</div>
+<div class="bk-ov"><div class="t">⚡ 500MW · ❄️ 냉열</div><div class="v">냉열 FID 11/14 승인 · 500MW <b>1/7 위원회 보고</b> 준비</div>AWS·SKB 12월 계약 Process · 부지 7,000평·용수 4.4만톤 확인 · 동서발전 MOU 12/21 일정 확정</div>
 <div class="bk-ov"><div class="t">🔋 ESS · 🇧🇩 방글라 · 🔆 에너루트</div><div class="v">Raven COD <b>'27.1월말</b> 목표</div>GK FCB '27.9 유예·화재 RCA 완료 · 방글라 '27.2월말 1차 의사결정 · 울산1호 4/12 상업운전</div>
 </div>"""
 

@@ -16,7 +16,7 @@ def load(name):
 WEEKS = ['12/8~12','12/15~19','12/22~26','12/29~1/2','1/5~9','1/12~16','1/19~23','1/26~30','2/2~6','2/9~13','2/16~20','2/23~27',
          '3/2~6','3/9~13','3/16~20','3/23~27','3/30~4/3','4/6~10','4/13~17','4/20~24','4/27~5/1','5/4~8','5/11~15','5/18~22','5/25~29',
          '6/1~5','6/15~19','6/22~26','6/29~7/3','7/6~10','7/13~17','7/20~24','7/27~31','8/3~7','8/10~14','8/17~21','8/31~9/4','9/7~11','9/14~18',
-         '10/5~9','10/12~16','10/19~23','10/26~30','11/9~13','11/16~20','11/23~27','11/30~12/4']
+         '10/5~9','10/12~16','10/19~23','10/26~30','11/9~13','11/16~20','11/23~27','11/30~12/4','12/7~11']
 KINDS = {'done','prog','plan','risk','mile','info'}
 def validate(cat, items):
     tr = {t[0] for t in cat['tracks']}
@@ -78,8 +78,8 @@ CSS = r"""
 
 PANEL = hero + """   <!-- GP-DASH START -->
    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#DBE6F1;border:1px solid #A9C8E8;border-radius:8px;padding:8px 14px;margin:-4px 0 14px;font-size:12px;color:#142446;">
-    <span style="background:#172A55;color:white;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;">최종 업데이트: '26.12 (12/6 보고)</span>
-    <span>Source: G&amp;P본부 CEO Weekly 보고 47주분('25.12/15~'26.12/6) · 업무 카드를 누르면 <strong>이 업무는? → 현재 핵심 상태 → 일자별 진행(최신순)</strong>이 펼쳐집니다</span>
+    <span style="background:#172A55;color:white;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;">최종 업데이트: '26.12 (12/12 보고)</span>
+    <span>Source: G&amp;P본부 CEO Weekly 보고 48주분('25.12/15~'26.12/12) · 업무 카드를 누르면 <strong>이 업무는? → 현재 핵심 상태 → 일자별 진행(최신순)</strong>이 펼쳐집니다</span>
    </div>
    <div class="bk-intro" id="gp-intro">__INTRO__</div>
    __OVERVIEW__
@@ -135,7 +135,7 @@ function gpToggle(pid, keep){
   var top=d.getBoundingClientRect().top; if (top<0||top>window.innerHeight*0.6){ d.scrollIntoView({behavior:'smooth',block:'start'}); }
 }
 function gpSetTrack(pid,t){ gpTrack[pid]=t; gpRender(pid); }
-function gpStatusHtml(obj){ return '<div class="bk-status"><h4>📌 현재 핵심 상태 <span style="font-size:10.5px;font-weight:600;color:#8E9398;">(최신 Weekly 기준, 12/6 보고 = 11/30~12/4 주)</span></h4><ul>'+obj.status.map(function(s){return '<li class="bk-k-'+s[0]+'">'+s[1]+'</li>';}).join('')+'</ul></div>'; }
+function gpStatusHtml(obj){ return '<div class="bk-status"><h4>📌 현재 핵심 상태 <span style="font-size:10.5px;font-weight:600;color:#8E9398;">(최신 Weekly 기준, 12/12 보고 = 12/7~11 주)</span></h4><ul>'+obj.status.map(function(s){return '<li class="bk-k-'+s[0]+'">'+s[1]+'</li>';}).join('')+'</ul></div>'; }
 function gpJkmHtml(){
   if(!GP.jkm||!GP.jkm.length) return '';
   var rows=GP.jkm.slice().reverse().map(function(r){ var c=(r[4]||'').indexOf('+')===0?'up':((r[4]||'').indexOf('-')===0||(r[4]||'').indexOf('△')===0||(r[4]||'').indexOf('−')===0?'dn':''); return '<tr><td style="white-space:nowrap;">'+r[0]+'</td><td style="white-space:nowrap;">'+r[1]+'</td><td style="white-space:nowrap;">'+r[2]+' → '+r[3]+'</td><td class="'+c+'">'+r[4]+'</td><td>'+r[5]+'</td></tr>'; }).join('');

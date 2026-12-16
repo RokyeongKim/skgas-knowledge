@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Build the 전략본부 dashboard panel (8 projects, bunkering nested) into index.html. Idempotent."""
 import json, sys, os, importlib.util, re
-SP='/tmp/claude-0/-home-user-skgas-knowledge/20f8b4d3-db3a-53b8-a1b4-038985727701/scratchpad/'
-sys.path.insert(0,SP)
+HERE=os.path.dirname(os.path.abspath(__file__)); SP=HERE+os.sep   # data files live next to this script
+ROOT=os.path.abspath(os.path.join(HERE,'..','..'))
+sys.path.insert(0,HERE)
 from bk_data import CATS as BK_CATS, I as BK_ITEMS, GLOSSARY as BK_GLOSS
 
 def load(name):
@@ -10,7 +11,7 @@ def load(name):
     if not os.path.exists(p): print('MISSING',name); return None
     spec=importlib.util.spec_from_file_location(name[:-3],p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
-WEEKS=['12/8~12','12/15~19','12/22~26','12/29~1/2','1/5~9','1/12~16','1/19~23','1/26~30','2/2~6','2/9~13','2/16~20','2/23~27','3/2~6','3/9~13','3/16~20','3/23~27','3/30~4/3','4/6~10','4/13~17','4/20~24','4/27~5/1','5/4~8','5/11~15','5/18~22','5/25~29','6/1~5','6/15~19','6/22~26','6/29~7/3','7/6~7/10','7/13~7/17','7/20~7/24','7/27~7/31','8/3~8/7','8/10~8/14','8/17~8/21','8/31~9/4','9/7~9/11','9/14~9/18','10/5~10/9','10/12~10/16','10/19~10/23','10/26~10/30']
+WEEKS=['12/8~12','12/15~19','12/22~26','12/29~1/2','1/5~9','1/12~16','1/19~23','1/26~30','2/2~6','2/9~13','2/16~20','2/23~27','3/2~6','3/9~13','3/16~20','3/23~27','3/30~4/3','4/6~10','4/13~17','4/20~24','4/27~5/1','5/4~8','5/11~15','5/18~22','5/25~29','6/1~5','6/15~19','6/22~26','6/29~7/3','7/6~7/10','7/13~7/17','7/20~7/24','7/27~7/31','8/3~8/7','8/10~8/14','8/17~8/21','8/31~9/4','9/7~9/11','9/14~9/18','10/5~10/9','10/12~10/16','10/19~10/23','10/26~10/30','12/7~11']
 KINDS={'done','prog','plan','risk','mile','info'}
 def validate(cat,items):
     tr={t[0] for t in cat['tracks']}
@@ -62,8 +63,8 @@ CSS = r"""
 
 PANEL = "  " + hero + """   <!-- ST-DASH START -->
    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#DBE6F1;border:1px solid #A9C8E8;border-radius:8px;padding:8px 14px;margin:-4px 0 14px;font-size:12px;color:#142446;">
-    <span style="background:#172A55;color:white;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;">최종 업데이트: '26.11</span>
-    <span>Source: 전략본부 Weekly 보고('25.12~'26.11월) · 과제 카드를 누르면 <strong>이 과제는? → 현재 핵심 상태 → 일자별 진행(최신순)</strong>이 펼쳐집니다</span>
+    <span style="background:#172A55;color:white;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;">최종 업데이트: '26.12</span>
+    <span>Source: 전략본부 Weekly 보고('25.12~'26.10월) + 경영지원부문·G&amp;P Weekly('26.12/7~11, 12월 조직개편으로 전략본부·재무본부 → 경영지원본부 통합) · 과제 카드를 누르면 <strong>이 과제는? → 현재 핵심 상태 → 일자별 진행(최신순)</strong>이 펼쳐집니다</span>
    </div>
    <div class="bk-intro" id="st-intro">__INTRO__</div>
    __OVERVIEW__
@@ -128,7 +129,7 @@ function stToggle(pid, keep){
 }
 function stSetTrack(pid,t){ stTrack[pid]=t; stRenderFlat(pid); }
 function stHead(icon,name,closeFn){ return '<div class="bk-dhead"><h3>'+icon+' '+name+'</h3><button type="button" class="bk-close" onclick="'+closeFn+'">접기 ▲</button></div>'; }
-function stStatusHtml(obj){ return '<div class="bk-status"><h4>📌 현재 핵심 상태 <span style="font-size:10.5px;font-weight:600;color:#8E9398;">(최신 Weekly 기준, '+"'26.10월"+')</span></h4><ul>'+obj.status.map(function(s){return '<li class="bk-k-'+s[0]+'">'+s[1]+'</li>';}).join('')+'</ul></div>'; }
+function stStatusHtml(obj){ return '<div class="bk-status"><h4>📌 현재 핵심 상태 <span style="font-size:10.5px;font-weight:600;color:#8E9398;">(최신 Weekly 기준, '+"'26.10월 · 경영지원부문 12/7~11"+')</span></h4><ul>'+obj.status.map(function(s){return '<li class="bk-k-'+s[0]+'">'+s[1]+'</li>';}).join('')+'</ul></div>'; }
 function stTracksHtml(obj,its,sel,fn){
   var h='<div class="bk-tracks"><span style="font-weight:800;">세부 트랙:</span><button type="button" class="bk-tb'+(sel==='all'?' on':'')+'" onclick="'+fn+'(\''+obj.id+'\',\'all\')">전체 ('+its.length+')</button>';
   obj.tracks.forEach(function(t){ var n=its.filter(function(x){return x.t===t[0];}).length; h+='<button type="button" class="bk-tb'+(sel===t[0]?' on':'')+'" onclick="'+fn+'(\''+obj.id+'\',\''+t[0]+'\')">'+t[1]+' ('+n+')</button>'; });
@@ -176,7 +177,7 @@ function bkRender(cid){
   var c=bkCat(cid), d=document.getElementById('bk-detail'); var its=bkItems(cid); var sel=bkTrack[cid]||'all';
   var h='<div class="bk-dhead"><h3><span class="bk-letter" style="background:#C62828;">'+cid+'</span>'+c.icon+' '+c.name+'</h3><button type="button" class="bk-close" onclick="bkToggle(\''+cid+'\')">접기 ▲</button></div>';
   h+='<div class="bk-what"><span class="bk-tag">이 업무는?</span>'+c.what+'</div>';
-  h+=stStatusHtml(c).replace("'26.10월","Weekly 10/19~23");
+  h+=stStatusHtml(c).replace("'26.10월 · 경영지원부문 12/7~11","Weekly 10/19~23");
   h+=stTracksHtml(c,its,sel,'bkSetTrack');
   var list=its.filter(function(x){return sel==='all'||x.t===sel;});
   h+='<ul class="bk-tl">'+list.map(function(x,i){ return itemHtml(c,x,i===0?'<span class="bk-new">최신</span>':'',null); }).join('')+'</ul>';
@@ -213,19 +214,30 @@ BK_OVERVIEW = json.dumps('<div class="bk-ov"><div class="t">1호선 Eco Frontier
    + '<div class="bk-ov"><div class="t">JV·제도</div><div class="v">3사 MOU <b>7/3 체결</b> → 12월 계약 목표</div>7/15 공급사 공동 해수부 건의 과제 도출</div>',ensure_ascii=False)
 JS = JS.replace('__DATA__',js_data).replace('__BK_INTRO__',BK_INTRO).replace('__BK_OVERVIEW__',BK_OVERVIEW)
 
-p='/home/user/skgas-knowledge/index.html'; s=open(p,encoding='utf-8').read()
+p=os.path.join(ROOT,'index.html'); s=open(p,encoding='utf-8').read()
 # panel
 mi=re.search(r'\n *<div class="div-panel" id="div-strategy">',s); mj=re.search(r'\n *<div class="div-panel" id="div-finance">',s); assert mi and mj and mj.start()>mi.start()
 s=s[:mi.start()+1]+PANEL+'  '+s[mj.start()+1:].lstrip(' ')
 # CSS: replace old st-tabs css + any previous st- css block
 s=re.sub(r'\n\.st-tabs \{.*?\.st-page\.active \{ display:block; \}\n','\n',s,flags=re.S)
-s=re.sub(r'\n/\* ═══ 전략본부 과제 대시보드 \(st-\) ═══ \*/.*?(?=\n/\* ═══ LNG 벙커링 업무 대시보드 \(bk-\) ═══ \*/)','',s,flags=re.S)
-k=s.find('/* ═══ LNG 벙커링 업무 대시보드 (bk-) ═══ */'); s=s[:k]+CSS.lstrip('\n')+'\n'+s[k:]
+# stop at the next dashboard CSS block (G&P gp- block, if present, sits between st- and bk-) so it is never swallowed
+s=re.sub(r'\n/\* ═══ 전략본부 과제 대시보드 \(st-\) ═══ \*/.*?(?=\n/\* ═══ (?:G&P본부 업무 대시보드 \(gp-\)|LNG 벙커링 업무 대시보드 \(bk-\)) ═══ \*/)','',s,flags=re.S)
+k=s.find('/* ═══ G&P본부 업무 대시보드 (gp-) ═══ */')
+if k<0: k=s.find('/* ═══ LNG 벙커링 업무 대시보드 (bk-) ═══ */')
+assert k>0; s=s[:k]+CSS.lstrip('\n')+'\n'+s[k:]
 # JS: remove old switchSt + old bk block, insert new before last </script>
 s=re.sub(r'function switchSt\(id, btn\) \{.*?\n\}\n','',s,flags=re.S)
 a=s.find('/* ═══ LNG 벙커링 업무 대시보드 ═══ */'); 
 if a<0: a=s.find('/* ═══ 전략본부 과제 대시보드 (st-) + LNG 벙커링 nested ═══ */')
-b=s.rfind('</script>'); assert a>0 and b>a
+# end of the ST block = start of the G&P JS block when present (it follows ST), else the last </script>
+b=s.find('/* ═══ G&P본부 업무 대시보드 JS (gp-) ═══ */')
+if b<0: b=s.rfind('</script>')
+assert a>0 and b>a
 s=s[:a]+JS.lstrip('\n')+'\n'+s[b:]
+for must in ('id="div-gnp"','id="div-finance"','<!-- ST-DASH START -->','var ST = ','/* ═══ LNG 벙커링 업무 대시보드 (bk-) ═══ */','</body>'):
+    assert s.count(must)==1,(must,s.count(must))
+if '<!-- GP-DASH START -->' in s:
+    for must in ('var GP = ','/* ═══ G&P END ═══ */','/* ═══ G&P본부 업무 대시보드 (gp-) ═══ */'):
+        assert s.count(must)==1,(must,s.count(must))
 open(p,'w',encoding='utf-8').write(s)
 print('built: projects',[ (q['id'],q.get('n','bk')) for q in projects],'items',len(all_items))

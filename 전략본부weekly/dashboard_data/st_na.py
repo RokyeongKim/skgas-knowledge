@@ -8,6 +8,7 @@ CAT = dict(
   what="미국에서 <b>천연가스(NG)와 NGL(Natural Gas Liquids, 천연가스에서 분리되는 에탄·프로판 등 액체 성분)</b>을 직접 확보하는 사업모델을 만드는 일입니다. 지금은 미국산 LPG·에탄·LNG를 선적항 가격(FOB)에 사오는 구조라 가격 변동에 그대로 노출되는데, <b>가스전 지분(Upstream)</b>이나 <b>파이프라인·분리시설·수출터미널 처리용량(Midstream, Tolling)</b>을 갖추면 ① 구조적 원가경쟁력, ② Natural Hedge(미국 가스가격 HH가 오르면 가스전 수익이 늘어 LNG 구매 부담을 상쇄), ③ 미국 내수-수출 간 가격차를 활용하는 Optionality(선택권)를 얻을 수 있다는 것이 출발 가설입니다. SWAN 3.0(중장기 성장전략)의 핵심 과제로 '26년 4/23 CEO 보고 후 착수했고, 크게 네 갈래로 진행됩니다. ① SK E&S와 공동으로 맥킨지와 수행한 <b>R-PJT</b>(그룹 LNG 전략·Team SK 협업), ② BCG와 함께 사업모델을 검증하는 <b>NGL PJT</b>(현재는 NGL 함량이 높은 <b>Wet Gas</b> 가스전 중심의 BM으로 수렴), ③ 미국 Midstream 업체 <b>Twin Eagle</b> 인수 검토와 미국 최대 NGL Midstream 사업자 <b>EPD</b>(Enterprise Products Partners)와의 협력, ④ <b>EOG·Devon·ConocoPhillips</b> 등 Upstream 업체와의 협력 및 11월 미국 출장 준비입니다. Non-op(운영권 없는 지분 참여), Y-grade(분리 전 혼합 NGL), Dry Gas(메탄 위주 가스) 같은 용어가 자주 나옵니다.",
   tracks=[('na1','R-PJT (E&S 공동·맥킨지)·LNG 전략'),('na2','NG/NGL 사업모델·BCG PJT·Wet Gas BM'),('na3','Midstream 인수 검토(Twin Eagle)·EPD 협력'),('na4','Upstream 투자 Rationale·업체 협력·11월 출장')],
   status=[
+   ('plan', "<b>12/12 보고(G&P본부 Weekly 내 보고)</b>: 본부장 SKI E&S 겸직과 함께 R 프로젝트 후속 착수. <b>'27.1/7 위원회</b>에 ①FOB Why now(2세대 북미 프로젝트 마케팅 마감 임박, 잔여 5MTPA 미만; VG Price Formula·KTS draft 수령, Sempra 1.7MTPA 가능) ②북미 Upstream 공감대 형성 보고 계획. BCG 12/14~18 상주·12/15 E&S 공유로 자료 정비."),
    ("prog","<b>Wet Gas BM 구체화 중</b>(10/26~30 기준): 투자 대상은 NGL 함량이 높고 Oil 생산 비중이 낮은 Wet Gas 자산(<b>Eagle Ford·Appalachia 우선</b>), <b>Non-op 지분 참여 + 핵심 계약상 권리 확보</b>로 투자·운영 리스크 최소화. 초과 C1(메탄)은 한화 등 C1 Offtaker와 공동투자로 해결, NGL은 Y-grade 판매 후 C2/C3 FOB 구매, NG는 Physical 연계 우선(Virtual 연계 등 옵션 개방). 별도 논의 예정."),
    ("plan","<b>11월 미국 출장</b>: 11/16 미국 에너지부 장관 미팅(미국산 LPG 수출 확대 협력, 방글라데시·하와이 LPG 사업 지원 기반)과 Upstream 업체 <b>EOG·Devon·ConocoPhillips</b> 미팅 예정. Wet Gas BM과 연계한 Upstream 투자·NG/NGL 공급 협력 가능 영역을 업체별로 검토 중 (출장 결과는 10/30까지 Weekly 미보고)."),
    ("done","<b>EPD 경영진 미팅 8/20 완료</b>: EPD는 Upstream 진출 방식으로 E&P사 Non-op 지분 참여가 적합, Wet Gas 확보는 <b>Eagle Ford가 가장 유망</b>, EOG·Devon을 유력 파트너로 추천. 이후 NGL 사업은 EPD 협업을 전제로 Y-grade 판매 → 수출터미널 FOB 에탄 구매 구조의 경제성·가격·물량 연계·역할 분담을 검증 중."),
@@ -169,6 +170,17 @@ add('na','na2','2026-10-26','10/26~10/30','prog',"Wet Gas BM: Eagle Ford·Appala
 add('na','na4','2026-10-26','10/26~10/30','plan',"11월 출장 대상 EOG·Devon·ConocoPhillips별 협력 가능 영역 검토 중",
  "11월 미국 출장 시 미팅 예정인 주요 Upstream 업체(<b>EOG, Devon, ConocoPhillips</b>)별 협력 가능 영역을 Wet Gas BM과 연계해 검토 중 (출장 결과는 10/30까지 Weekly 미보고).",
  ['11월 출장','EOG','Devon','ConocoPhillips','Upstream 협력'])
+
+# ───────── '26.12/12 보고 (주차 12/7~11) 추가 ─────────
+add('na','na1','2026-12-07','12/7~11','mile',"R 프로젝트 후속 착수(SKI E&S 겸직) — '27.1/7 위원회에 ①FOB Why now ②북미 Upstream 공감대 보고 계획",
+ "G&P본부장의 <b>SKI E&S 겸직과 함께 R 프로젝트 후속 작업에 착수</b>. '27.1/7 위원회에 ①FOB의 Why now ②북미 Upstream 공감대 형성을 보고할 계획. <b>2세대 북미 프로젝트의 마케팅이 마감 단계(잔여 약 5MTPA 미만)</b>여서 시점이 중요하며, 차주 BCG 상주와 E&S 공유를 통해 최종 보고 자료를 정비. (조직개편으로 G&P본부 12/12 Weekly에서 보고된 내용을 기존 분류 기준으로 기록)",
+ ['R 프로젝트', 'SKI E&S', '1/7 위원회', 'FOB', '북미 Upstream', '12/12 보고'])
+add('na','na1','2026-12-07','12/7~11','prog','FOB Why now: 2세대 북미 프로젝트 마감 임박 — VG Price Formula·KTS(draft) 수령, Sempra 1.7MTPA 가능, Woodside·NextDecade·Cheniere·Freeport는 마감/고가',
+ 'E&S 미팅에서 2세대 북미 프로젝트 마케팅 마감 상황을 확인. <b>VG는 Price Formula와 KTS(draft)를 공유</b>받았으며 사내 PCG 확보 조건과 신평사 Rating 대체 방안 파악이 급선무. <b>Sempra는 E&S+SKG Volume(1.7MTPA) 제공 가능</b>하며, Woodside·Next Decade·Cheniere·Freeport 등은 Plain Vanilla FOB가 마감되었거나 고가 프로젝트임을 재확인. 기존 FOB 계약자의 Resale 의향까지 파악하여 Tapping 가능한 프로젝트를 포괄적으로 확인 예정.',
+ ['FOB', 'VG', 'Sempra', 'KTS', 'PCG', 'Resale', '2세대 프로젝트', '12/12 보고'])
+add('na','na4','2026-12-07','12/7~11','plan',"북미 Upstream 보고 준비: BCG 12/14~18 Eco-hub 상주 — E&S 참여/비참여 Pros/Cons 정리, 12/15 E&S 공유·'27 E&S 추진계획 확인",
+ "BCG가 <b>12/14~18 Eco-hub에 상주</b>하며 데이터와 스토리라인을 재정비하고 <b>E&S 참여·비참여 추진 방식의 Pros/Cons</b>를 정리하여 SKG 내부 보고를 준비. 12/15 BCG 분석을 E&S와 공유하고 '27년 E&S의 북미 Upstream 추진 계획을 확인 예정.",
+ ['북미 Upstream', 'BCG', 'E&S', '12/15', 'Pros/Cons', '12/12 보고'])
 
 ITEMS = I
 
